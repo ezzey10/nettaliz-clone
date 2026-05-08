@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-background: #253443;
+}
+
+.slide {
+  opacity: 0;
+}
+.slide.active {
+  opacity: 1;
+}

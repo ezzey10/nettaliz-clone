@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+Caucasian+Albanian&display=swap"
+        rel="stylesheet" />
+    <link rel="preload" href="./data.json" as="fetch" crossorigin />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Ezzey Capstone</title>
+</head>
+
+<body id="body" class="font-['Manrope','Plus_Jakarta_Sans',sans-serif] bg-[#1f2937]">
+    <header
+        class="flex border-b-[0.1px] border-slate-500 items-center px-4 sm:px-12 justify-around z-50 py-4 bg-[#253443] text-amber-50 sticky text-sm">
+        <div class="md:hidden">
+            <a href="./">
+                <img src="./assets/logo.png" class="h-10" />
+            </a>
+        </div>
+        <div class="hidden md:flex flex-1 gap-1 items-center">
+            <span class="flex gap-2 items-center cursor-pointer relative">
+                <span id="login-profile"><i class="fas fa-chevron-down"></i></span>
+                <span
+                    class="flex items-center justify-center cursor-pointer aspect-square h-[2.5em] border border-solid border-[#374151] rounded-full hover:text-amber-500 hover:border-amber-500 transition-colors duration-300"><i
+                        class="fa fa-user"></i></span>
+                <div
+                    class="header-dropdown absolute top-full bg-[#111827] rounded-xl shadow min-w-[200px] py-5 px-3 hidden">
+                    <a href="#" class="">
+                        <i class="fa fa-sign-in-alt mr-2"></i>
+                        <span>Login</span>
+                    </a>
+                </div>
+            </span>
+            <span
+                class="flex items-center justify-center cursor-pointer aspect-square h-[2.5em] border border-solid border-[#374151] rounded-full hover:text-amber-500 hover:border-amber-500 transition-colors duration-300">
+                <i class="fa fa-bell"></i>
+            </span>
+            <span
+                class="flex items-center justify-center cursor-pointer aspect-square h-[2.5em] border border-solid border-[#374151] rounded-full hover:text-amber-500 hover:border-amber-500 transition-colors duration-300">
+                <i class="fa fa-envelope"></i>
+            </span>
+        </div>
+
+        <!-- Categories -->
+
+        <div class="hidden md:flex gap-4 flex-[1.5] items-center justify-between">
+            <div class="flex gap-2 items-center">
+                <span
+                    class="flex gap-1 items-center relative group cursor-pointer bg-[#435563] px-3 py-2 rounded-lg mr-2">
+                    <span id="category-dropdown">Category<i id="category-icon"
+                            class="fa fa-chevron-down ml-3 text-xs transition-transform duration-300"></i></span>
+
+                    <div id="category-elements"
+                        class="hidden min-w-[12em] absolute py-2 top-full left-0 bg-[#111827] overflow-hidden rounded shadow-xl z-50">
+                        <a href="/"
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors">
+                            <i class="fa fa-heart"></i>
+                            <span>Romance</span>
+                        </a>
+                        <a href=""
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors"><i
+                                class="fa fa-hat-wizard"></i><span>Fantasy</span></a>
+                        <a href=""
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors"><i
+                                class="fa fa-skull-crossbones"></i><span>Horror</span></a>
+                        <a href=""
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors"><i
+                                class="fa fa-search"></i><span>Mystery</span></a>
+                        <a href=""
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors"><i
+                                class="fa fa-compass"></i><span>Adventure</span></a>
+                        <a href=""
+                            class="flex w-full items-center gap-2 py-3 px-6 hover:bg-white hover:text-amber-500 transition-colors"><i
+                                class="fa fa-rocket"></i><span>Sci-Fi</span></a>
+                    </div>
+                </span>
+                <a href="about_us" class="">About us</a>
+            </div>
+
+            <!-- Center Logo -->
+            <a href="./">
+                <img src="./assets/logo.png" class="h-10" />
+            </a>
+
+            <!-- Write Icon -->
+            <a href="#" class="flex items-center text-xs gap-1 px-4 py-2 rounded-lg cursor-pointer">
+                <span>Write</span>
+                <i class="fa fa-edit"></i>
+            </a>
+        </div>
+
+        <div class="flex flex-1 justify-center gap-3 items-center px-2">
+            <form class="relative h-[2.75em] w-[10em] sm:w-[12em] focus-within:w-[15em] transition-all ease-in-in-out"
+                action="./">
+                <input
+                    class="outline-none border bg-[#111827] w-full px-6 py-2 rounded-full text-olive-500 placeholder:text-slate-500 focus:ring-3 focus:ring-amber-400"
+                    name="s" placeholder="&nbsp;Search..." />
+                <button
+                    class="text-[0.875em] absolute top-1/2 right-1 transform -translate-y-1/2 aspect-square transition-all rounded-full h-6 items-center justify-center w-6 bg-amber-500 text-gray-600 hover:bg-slate-400"
+                    type="submit">
+                    <i class="fa fa-search"></i>
+                </button>
+            </form>
+        </div>
+        <!-- Language ICon -->
+        <span id="language-dropdown" class="hidden md:flex gap-3 items-center cursor-pointer">
+            <i id="lang-icon" class="fa fa-chevron-down transition-transform duration-300"></i>
+            <b>EN</b>
+            <span id="lang-span" class="rounded-full bg-size-auto h-12 w-12 bg-cover bg-center block"
+                style="background-size: 150%"></span>
+            <div id="languages"
+                class="languages absolute top-full right-10 bg-[#111827] rounded-xs shadow mix-w-[200px] py-1 overflow-hidden hidden">
+                <div class="flex gap-4 px-8 py-3 hover:bg-amber-500">
+                    <img class="w-5" src="./assets/icons/english.png" alt="English" />
+                    <span>English (EN)</span>
+                </div>
+                <!-- <div class="flex gap-4 px-8 py-3 hover:bg-amber-500">
+                <img class="w-5" src="./assets/icons/spain.webp" alt="English">
+                <span>Espanol (ES)</span>
+            </div> -->
+            </div>
+        </span>
+        <!-- MObile Menu -->
+        <span id="mobile-menu-icon" class="md:hidden transition-all duration-300">
+            <i class="fa fa-bars"></i>
+        </span>
+        <span id="mobile-close-icon" class="hidden transition-all duration-300"><i class="fa fa-close"></i></span>
+    </header>
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav"
+        class=" fixed -translate-x-full transition-transform duration-300 bg-[#253443] inline-block h-screen p-4 text-amber-50 z-50">
+        <a href=""><img src="" alt="" /></a>
+        <ul class="mobile-nav-list">
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-home"></i><span>Home</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-users"></i><span>About Us</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-pencil"></i><span>Become a Writer</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-user-edit"></i><span>Become an Editor</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa-brands fa-whatsapp"></i><span>WhatsApp
+                        Community</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-comments"></i><span>Contact Us</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold border-b border-olive-50">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-sign-in-alt"></i><span>Login</span></a>
+            </li>
+            <li class="mobile-nav-item list-none p-5 font-semibold">
+                <a href="http://"><i class="px-3 text-amber-500 fa fa-mobile-alt"></i><span>Install our app</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="relative h-full px-8 md:px-0 md:h-[50vh] overflow-hidden py-8 bg-[#111827] before:absolute before:top-0 before:left-0  before:right-0 before:height-full before:content-[''] before:opacity-50">
+        <!-- <div class="flex flex-col md:flex-row mx-auto relative py-4 max-w-[1200px] gap-8">
+            <div class="relative self-center w-[280px] h-[400px] shrink-0 duration-300 transform ease-in">
+                <img src="./assets/slider/slide1.png" alt="" class="w-full min-w-full h-full object-cover rounded-sm hover:translate-y-[-0.5em] hover:shadow-lg duration-300" />
+                <div class="absolute top-4 -right-6 flex flex-col gap-2 ">
+                    <span class="bg-amber-500 text-amber-50 px-3 py-1 text-sm shadow-slate-600 rounded-2xl">Ongoing</span>
+                    <div class="py-1 px-3 items-center gap-1 shadow rounded-2xl flex bg-[#253443] ">
+                        <i class="fa fa-star text-amber-50"></i>
+                        <span class="text-amber-50 text-sm">8</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 flex flex-col gap-4">
+                <h1 class="text-[2.5rem] capitalize font-bold text-amber-50">Stay With Me</h1>
+                <div class="flex items-center gap-4 p-3 border-t border-t-[#374151]">
+                    <div class="md:w-12 w-10 rounded-[50%] flex justify-center text-amber-500 bg-[#fcd34d22] text-2xl "><i class="fa fa-user text-amber-50"></i></div>
+                    <div class="flex flex-col gap-1">
+                        <span class="font-semibold text-amber-50">Valenteena</span>
+                        <a href="" class="text-amber-500 cursor-pointer text-sm hover:text-[#d97706] transition-colors duration-300 ease-in">Follow Author</a>
+                    </div>
+                    
+                </div>
+                <div class="flex gap-6 text-amber-50 p-4 rounded-sm">
+                    <span class="flex items-center gap-1 text-sm"><i class="fa fa-book text-amber-500"></i>21 Chapters</span>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                <span class="bg-[#fcd34d22] text-amber-500 px-2 py-1 rounded-sm font-medium border border-amber-200 capitalize transition-all duration-300 ease-in">Guilt</span>
+                <span class="bg-[#fcd34d22] text-amber-500 px-2 py-1 rounded-sm font-medium border border-amber-200 capitalize transition-all duration-300 ease-in">Hope</span>
+                <span class="bg-[#fcd34d22] text-amber-500 px-2 py-1 rounded-sm font-medium border border-amber-200 capitalize transition-all duration-300 ease-in">Grief</span>
+            </div>
+            <div class="flex gap-4 mt-4 flex-wrap text-[0.8em]">
+                <a href="" class="px-6 py-3 text-amber-50 bg-amber-500 border-none rounded-sm cursor-pointer font-medium transition-all duration-300 ease-in ">Start Reading</a>
+                <button class="flex bg-brand-background text-amber-50 border border-[#374151] rounded-sm cursor-pointer font-semibold items-center gap-2 transition-all duration-300 ease-in px-6 py-3"><i class="fa fa-bookmark"></i>Add to Libary</button>
+                <div class="text-[0.8em] flex flex-col gap-[0.2em] text-amber-50">
+                    <span>Share to friends</span>
+                    <div class="gap-1 flex">
+                        <button class="inline-flex items-center rounded-lg bg-amber-50 text-slate-900 px-7 py-2 text-[1em] font-bold "><i class="fa fa-share"></i></button>
+                        <button class="inline-flex items-center rounded-lg bg-[#06a] px-7 py-2 text-sm "><i class="fab fa-facebook"></i></button>
+                        <button class="inline-flex items-center rounded-lg bg-[#0a6] px-7 py-2 text-sm "><i class="fab fa-whatsapp"></i></button>
+
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div> -->
+    </section>
+    <nav class="sticky bg-[#253443] border-b border-[#374151] top-0 z-2 text-[0.9em]">
+        <div class="nav max-w-[1200px] mx-auto flex gap-8 px-4 [scrollbar-width:none] text-amber-50">
+            <a href="" class="after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-500 py-4 decoration-none relative font-medium transition-colors duration-300 ease-in ">Overview</a>
+            <a href="" class="after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-500 py-4 decoration-none relative font-medium transition-colors duration-300 ease-in ">Chapters</a>
+            <a href="" class="after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-500 py-4 decoration-none relative font-medium transition-colors duration-300 ease-in ">Review</a>
+            <a href="" class="after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-500 py-4 decoration-none relative font-medium transition-colors duration-300 ease-in ">Community</a>
+
+        </div>
+    </nav>
+    <main id="main" class="max-w-[1200px] mx-auto px-4 py-8 text-amber-50">
+        
+        <!-- RANDOM SELECTION SECTION -->
+    <section class="overflow-hidden p-[3em] text-amber-50">
+      <div class="flex flex-col">
+        <h4 class="text-[1.5em] font-bold mb-4">You may like</h4>
+        <small class="mt-[-0.8em]"> Based on your taste, these may be a good pick</small>
+      </div>
+      <div
+        id="random-story"
+        class="flex gap-[2em] w-[calc(100%+2em)] overflow-auto [&::-webkit-scrollbar]:w-none md:p-[2em] "
+      >
+        <!-- <a href="" class="flex flex-col cursor-pointer gap-[0.5em] justify-between min-w-[10em] md:w-[12em] md:min-w-[12em] md:text-[0.9em]">
+          <div class="flex flex-col gap-[0.15em]">
+            <img src="" class="w-full md:w-[12em] aspect-[3.5/5] rounded-[0.4em] md:bg-cover md:center bg-no-repeat" alt="">
+            <b class="text-" 0.85em="">Irene's Awakenin...</b>
+            <small class="">Ongoing</small>
+            <div class="flex items-center gap-[0.3em] text-[0.7em] flex-wrap">
+              <span class="text-amber-500 flex gap-[0.3em] items-center font-bold capitalize after:h-1 after:aspect-square after:rounded-2xl after:content-[''] after:inline-block after:bg-[#374151]"></span>
+            </div>
+          </div>
+        </a> -->
+      </div>
+    </section>
+    </main>
+    
+    <footer
+      class="flex flex-col items-center pt-[2em] text[0.8em] bg-[#253443] text-amber-50 leading-[1.6]"
+    >
+      <div
+        class="md:grid md:grid-cols-[1.5fr_repeat(3,1fr)] gap-[1.5em] justify-between w-[75%] text-[0.8em]"
+      >
+        <div class="flex flex-col gap-[1em]">
+          <div class="h-auto w-20">
+            <img
+              src="./assets/logo.png"
+              alt=""
+              class="md:mt-[1em] m-0 w-full"
+            />
+          </div>
+          <div>
+            <span
+              >Nettalez is more than just a reading platform; it's a hub for
+              literary exploration and community engagement. We are dedicated to
+              supporting authors in their creative journeys while providing
+              readers with access to captivating stories. Our goal is to inspire
+              a love for reading and writing, fostering connections that
+              transcends the screen of your phone.</span
+            >
+          </div>
+        </div>
+        <div class="md:text-right justify-between flex md:flex-col gap-[1em]">
+          <h3 class="text-[#9ca3af] my-3.5 font-bold">For NetUsers</h3>
+          <div class="flex flex-col gap-1 justify-end">
+            <a href="">About Us</a>
+            <a href="">Terms & Conditions</a>
+            <a href="">Privacy Policy</a>
+            <a href="">Contact Us</a>
+          </div>
+          <h3 class="text-[#9ca3af] my-3.5 font-bold">For NetWriters</h3>
+          <div class="flex flex-col gap-1 justify-end">
+            <a href="">Submit your stories</a>
+            <a href="">Contact Us</a>
+          </div>
+        </div>
+        <div class="md:text-right flex flex-col gap-[1em]">
+          <h3 class="text-[#9ca3af] my-3.5 font-bold">For Netreaders</h3>
+          <div class="flex flex-col gap-1 justify-end">
+            <a href="">Fantasy Books</a>
+            <a href="">Scifi Books</a>
+            <a href="">Romantic Books</a>
+            <a href="">Thriller Books</a>
+            <a href="">Mystery Books</a>
+            <a href="">Horror Books</a>
+          </div>
+        </div>
+
+        <div class="md:text-right flex flex-col gap-[1em]">
+          <h3 class="text-[#9ca3af] my-3.5 font-bold">Community</h3>
+          <div class="flex flex-col gap-1 justify-end">
+            <a href=""><i class="mr-2 fa-brands fa-x-twitter"></i>Twitter</a>
+            <a href=""><i class="mr-2 fa-brands fa-facebook"></i>Facebook</a>
+            <a href=""><i class="mr-2 fa-brands fa-instagram"></i>Instagram</a>
+            <a href=""><i class="mr-2 fa-brands fa-tiktok"></i>TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="w-full text-center p-[1em] mt-[2em] bg-[#374151]">
+        &copy; 2025 Nettalez
+      </div>
+    </footer>
+    <script src="story.js"></script>
+</body>
+
+</html>
