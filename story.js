@@ -44,6 +44,7 @@ if (!selectedBook) {
                 </div>
                 <div class="flex gap-6 text-amber-50 p-4 rounded-sm">
                     <span class="flex items-center gap-1 text-sm"><i class="fa fa-book text-amber-500"></i>${selectedBook.chapters} Chapters</span>
+                    
                 </div>
                 <div class="flex gap-2 flex-wrap">
                 ${selectedBook.tag.map(tag => `<span class="bg-[#fcd34d22] text-amber-500 px-2 py-1 rounded-sm font-medium border border-amber-200 capitalize transition-all duration-300 ease-in">${tag}</span>`).join('')}
@@ -81,7 +82,7 @@ if (!selectedBook) {
                         <div class="bg-[#253443] flex flex-col items-start gap-4 w-[90%] max-w-[400px] rounded-xl p-6 relative transition-all duration-300 ease-in">
                         <div class="flex justify-center items-center gap-4 text-amber-500"><i class="fa fa-info-circle"></i><h3 class="text-xl font-bold">Kindly Note</h3></div>
                         <p>Around 50 chapters are planned — atmost a few more. Love it loud enough, and you might get a sequel😉</p>
-                        <input onclick="dialog.close()" type="button" value="Cancel" class="p-3 text-black rounded-sm px-6 border-0 outline-0 border-amber-500 bg-amber-500 hover:bg-amber-600 transition-colors duration-300 ease-in">
+                        <input onclick="dialog.close()" type="button" value="Cancel" class="p-3 text-black cursor-pointer rounded-sm px-6 border-0 outline-0 border-amber-500 bg-amber-500 hover:bg-amber-600 transition-colors duration-300 ease-in">
                     </div>
                     </div>
                 </dialog>

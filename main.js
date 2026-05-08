@@ -97,7 +97,7 @@ const fastRisingFun = (data) => {
   data.forEach((book, index) => {
     book.sn = index + 1;
     book.title = book.title.length > 10 ? book.title.slice(0, 15) + '...' : book.title;
-    const fastRisingBook = book.overview > 70 ? book.overview.slice(0, 71) + '...' : book.overview;
+    const fastRisingBook = book.overview.length > 70 ? book.overview.slice(0, 71) + '...' : book.overview;
     if (book.isFastRising){
       bookHTML += `<div class="gap-2 flex items-center md:p-4">
                 <span
